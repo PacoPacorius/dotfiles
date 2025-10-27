@@ -20,8 +20,22 @@ provide with a nice record of my Linux adventures.
 
 Prepare for some Linux esoterica!
 
+
 ## Xfce and Chicago95
 I opted for a Win95 classic look as opposed to my laptop's WindowMaker.
+
+#### Lain Aya Theme file explorer fix
+Text will disappear when selecting an icon in thunar and nemo. Go to 
+`~/.themes/Lain-whatever/gtk-3.0/apps/nemo.css` and change the `3.0` in
+`background-color: shade(@selected_bg_color, 3.0)` to `1.0`.
+
+#### Disabling gtk overlay scrollbars
+Append `export GTK_OVERLAY_SCROLLING=0`to your `~/.xsessionrc` file.
+
+#### Startup and Shutdown sounds
+Startup and shutdown sounds seem to be particularly stubborn about not 
+working.
+
 
 ## REAPER and pipewire
 
@@ -88,3 +102,42 @@ Record key isn't functional yet.
 #### Man pages
 Just copy everything inside `Documentation/` in `/usr/local/share/man`.
 Now you can read the man pages with `man`!
+
+
+## Plymouth boot and quit splashes
+Install Plymouth with pacman. Edit `/etc/default/grub` and add `splash` to
+`GRUB_CMDLINE_LINUX_DEFAULT=`. You can also add `quiet` if you don't like the
+text waterfall. Run `sudo grub-mkconfig -o /boot/grub/grub.cfg` to generate the 
+new grub config and make this change permanent. Plymouth will now always display 
+boot and quit splash screens.
+
+The default themes are pretty ugly. Chicago95 already has the Win95 boot and 
+quit splash screens ready. Just drop it in `/usr/share/plymouth/themes/` and
+run `plymouth-set-default-theme -R Chicago95`. This should do for now, but the
+quit screen lasts too little and I also want to make my own themes eventually.
+
+To test Plymouth themes while the copmuter is on, switch to a tty other than
+tty1. Plymouth always likes to show its splashes in tty1. Even after you `Esc`
+out of the splash screen Plymouth won't allow the screen to be redrawn altough 
+keystrokes are normally registered, your computer hasn't hanged. 
+I recommend running `plymouthd --debug --no-daemon` on tty1 and then 
+`plymouth --show-splash` in tty2, although there's countless more ways to
+do it.  Enjoy the pretty show. Be careful not to mess with tty switching
+too much because I've managed to bork the input and had to hard reset. To
+have plymouth exit gracefully, run `plymouth quit`, this will kill the
+plymouth daemon `plymouthd`. You can also see the quit splash by running
+`plymouth change-mode --shutdown` before `--show-splash`.  It's `--boot-up`
+for the boot screen. Have fun testing!
+
+## Gamepads on Linux
+
+Install evtest for gamepad testing. For applications to be able to use 
+the gamepad, it should show up under `/dev/input/js*` or `/dev/input/event*`. 
+Since my dark blue Logitech controller is relatively new, all I need to do
+is load some extra kernel modules. `joydev` is definitely a must, I'm not
+sure if `analog` is.  These are automatically loaded on this pc (I think,
+I may have added them manually via `modprobe`), but if they weren't, I should
+have added them to the `/etc/mkinitcpio.conf` file.
+
+The wrong buttons seem to be registering on my gamepads, also I should 
+configure the dead zones because they are wack.
