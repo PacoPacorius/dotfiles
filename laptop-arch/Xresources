@@ -12,8 +12,10 @@ URxvt.fading: 30
 URxvt.depth: 32
 URxvt.shading: 30	 ! this does control opacity, higher is more transparent
 !URxvt.font: -misc-fixed-medium-r-normal--15-120-100-100-c-90-iso8859-1
-URxvt.font: -adobe-helvetica-medium-r-normal--14-140-*-*-*-*-iso8859-1
-URxvt.letterSpace: -4
+URxvt.font: -b&h-lucida-medium-r-*-*-14-*-*-*-*-81-iso8859-1
+URxvt.boldFont: -b&h-lucida-bold-r-*-*-14-*-*-*-*-89-iso8859-1
+URxvt.letterSpace: 0
+URxvt.linespace: 4
 URxvt.borderColor: #ffffff
 URxvt.visualBell: false
 URxvt.cursorBlink: true
