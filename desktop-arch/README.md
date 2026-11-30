@@ -145,29 +145,40 @@ have added them to the `/etc/mkinitcpio.conf` file.
 The wrong buttons seem to be registering on my gamepads, also I should 
 configure the dead zones because they are wack.
 
-## urxvt tricks
+## Xresources tricks
+I unfortunately found out that my urxvt
+install does not support pixmaps or any sort of background images, so no
+fancy transparency stuff for me. If I ever want to use that stuff I'll have
+to either manually compile or install the aur `rxvt-unicode-pixmap` package.
 
-#### Copying and pasting
-(this section requires a slightly more technical description)
+#### Copying and pasting in urxvt
 Meta+ctrl+c copies the selection to the clipboard and
 primary and Meta+ctrl+v pastes the primary in the terminal. This is quite
 the lifesaver, before i selected text, right clicked and selected copy
 selection to clipboard option from the popup menu, a process that could
 be kindly described as agonizing. 
 
-I unfortunately found out that my urxvt
-install does not support pixmaps or any sort of background images, so no
-fancy transparency stuff for me.  
 
 #### tabbed urxvt
-I enabled the tabbed perl extension
+I enabled the tabbed perl extension by adding the line `URxvt.perl-ext-common: tabbed`
+in my `.Xresources` file.
 which provides another, more convenient way to open multiple terminal
 instances without making a mess all over my tiling desktop and without
 having to use a power tool like tmux. All the functionality is contained
 within Shift+arrow keys. 
 
+To set the tab colors, you need to use color indices 0-15. Color values
+do not work on their own. This is a good time to set Xresources colors other than
+just the foreground and the background.
+
 #### Automated colors using #define
-I also set the colors for tabs, the shell prompt
-and automated the changing of colors in .Xresources and in tmux. I now
+Adding the line `#define VARIABLE_NAME(all caps) #color value` I now
 only have to change the global variables in the .Xresources file and
-all Xresources based applications and tmux will update automatically.
+all Xresources based applications will update automatically. With this
+method I can probably set other variables as well.
+
+#### Automated colors in tmux
+Using e.g. `color1` or `color15` in tmux.conf will let tmux access
+the Xresource colors. This makes it so that whenever I update 
+the Xresource colors, tmux gets updated to use those colors too 
+automatically. Will probably save me some time in the long run.
