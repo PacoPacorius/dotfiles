@@ -1,21 +1,83 @@
 ! global vars
+#define FOREGROUND #a89890
+#define BACKGROUND #000000
 
-*.background: #8098b0
-*.foreground: #000000
+! X global vars
+*.foreground: FOREGROUND
+*.background: BACKGROUND
+*.color15: FOREGROUND   
+*.color0: BACKGROUND
 
-URxvt.foreground: #ffffff
-URxvt.background: #000000
+! urxvt vars
+!URxvt.foreground: #ce1618
+!URxvt.background: #000000
 URxvt.transparent: false
 URxvt.fading: 30
 URxvt.depth: 32
-URxvt.shading: 00	 ! this does control opacity, higher is more transparent
+URxvt.shading: 30	 ! this does control opacity, higher is more transparent
 !URxvt.font: -misc-fixed-medium-r-normal--15-120-100-100-c-90-iso8859-1
-URxvt.font: -adobe-courier-medium-r-*-*-17-*-*-*-*-*-iso8859-1
+URxvt.font: -xos4-terminus-medium-*-*-*-14-*-*-*-*-*-*-*
 !URxvt.boldFont: -adobe-courier-bold-r-*-*-17-*-*-*-*-*-iso8859-1
-URxvt.letterSpace: -1
-URxvt.borderColor: #ffffff
+!URxvt.letterSpace: -1
+URxvt.borderColor: #000000
 URxvt.visualBell: false
 URxvt.cursorBlink: true
+URxvt.scrollBar: true
+URxvt.scrollstyle: next
+URxvt.perl-ext-common: tabbed
 
+! set tab colors
+URxvt.tabbed.tabbar-fg: 15
+URxvt.tabbed.tabbar-bg: 0
+URxvt.tabbed.tab-fg:    0
+URxvt.tabbed.tab-bg:    15
+
+! xfontsel vars
 xfontsel.*.font: -misc-fixed-medium-r-normal--15-120-100-100-c-90-iso8859-1
 !xfontsel.*.background: #8098b0
+
+
+
+! bloom colors
+
+
+!! special
+!*.foreground:   #e6f6ff
+!*.background:   #08212e
+!*.cursorColor:  #e6f6ff
+!*.font: -adobe-courier-medium-r-*-*-14-*-*-*-*-*-*-*
+!
+!
+!! black
+!*.color0:       #1d4259
+!*.color8:       #66a5cc
+!
+!! red
+!*.color1:       #4684c8
+!*.color9:       #5fa6f4
+!
+!! green
+!*.color2:       #649ed5
+!*.color10:      #89bdef
+!
+!! yellow
+!*.color3:       #77b3df
+!*.color11:      #84c3f2
+!
+!! blue
+!*.color4:       #8fc9f0
+!*.color12:      #9fd6fc
+!
+!! magenta
+!*.color5:       #9cd5f2
+!*.color13:      #aadcf6
+!
+!! cyan
+!*.color6:       #aae1f6
+!*.color14:      #c1ecfd
+!
+!! white
+!*.color7:       #bbd6e4
+!*.color15:      #e6f6ff
+!
+!

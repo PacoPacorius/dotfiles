@@ -34,10 +34,13 @@ Append `export GTK_OVERLAY_SCROLLING=0`to your `~/.xsessionrc` file.
 
 #### Startup and Shutdown sounds
 Startup and shutdown sounds seem to be particularly stubborn about not 
-working.
+working. I did get them working eventually! Don't remember what I did,
+although I do think it involved installing sox.
 
 
 ## REAPER and pipewire
+Def install pipewire if you want to use a DAW and play audio form other apps
+at the same time.
 
 ## Vim plugins outside of Plug
 
@@ -141,3 +144,30 @@ have added them to the `/etc/mkinitcpio.conf` file.
 
 The wrong buttons seem to be registering on my gamepads, also I should 
 configure the dead zones because they are wack.
+
+## urxvt tricks
+
+#### Copying and pasting
+(this section requires a slightly more technical description)
+Meta+ctrl+c copies the selection to the clipboard and
+primary and Meta+ctrl+v pastes the primary in the terminal. This is quite
+the lifesaver, before i selected text, right clicked and selected copy
+selection to clipboard option from the popup menu, a process that could
+be kindly described as agonizing. 
+
+I unfortunately found out that my urxvt
+install does not support pixmaps or any sort of background images, so no
+fancy transparency stuff for me.  
+
+#### tabbed urxvt
+I enabled the tabbed perl extension
+which provides another, more convenient way to open multiple terminal
+instances without making a mess all over my tiling desktop and without
+having to use a power tool like tmux. All the functionality is contained
+within Shift+arrow keys. 
+
+#### Automated colors using #define
+I also set the colors for tabs, the shell prompt
+and automated the changing of colors in .Xresources and in tmux. I now
+only have to change the global variables in the .Xresources file and
+all Xresources based applications and tmux will update automatically.
